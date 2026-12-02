@@ -44,7 +44,7 @@ Expected: diagnostics report 5 errors (all `fixtures/tsgo/`); oxlint reports
   plugin config arrives through the project's `tsconfig.json` or through
   `--lspconfig` (what `check-effect.nu` does): with `@effect/tsgo` 0.74.1,
   `src/nested/deep/probe-service.ts` is demanded as
-  `fencecheck/probe-service/ProbeService` both ways. Up to 0.24.3,
+  `fencecheck/probe-service/ProbeService` both ways. At 0.24.3,
   `--lspconfig` kept the directories, so a nested service could not satisfy
   both paths.
 - Segment elision (both paths): the class segment is dropped when it equals the
