@@ -39,16 +39,14 @@ Expected: diagnostics report 5 errors (all `fixtures/tsgo/`); oxlint reports
   `tsconfig.json` extends.
 - If diagnostics fail with `EACCES`, the platform binary lost its exec bit:
   `find ../node_modules/.pnpm -path '*tsgo-*/lib/tsc' -exec chmod +x {} +`
-- `deterministicKeys` derives service ids **differently depending on how the
-  plugin config reaches it**, which looks like an upstream tsgo bug. Config
-  delivered through the project's `tsconfig.json` gives
-  `<package>/<file basename>[/<ClassName>]` — directories dropped; config
-  delivered through `--lspconfig` (what `check-effect.nu` does) gives
-  `<package>/<path under src>[/<ClassName>]` — directories preserved. Verified
-  2×2 with the flag as the sole variable: `src/nested/deep/probe-service.ts`
-  is demanded as `fencecheck/probe-service/ProbeService` via tsconfig and
-  `fencecheck/nested/deep/probe-service/ProbeService` via `--lspconfig`. A
-  service in a nested directory therefore cannot satisfy both paths.
+- `deterministicKeys` derives service ids as
+  `<package>/<file basename>[/<ClassName>]`, directories dropped, whether the
+  plugin config arrives through the project's `tsconfig.json` or through
+  `--lspconfig` (what `check-effect.nu` does): with `@effect/tsgo` 0.74.1,
+  `src/nested/deep/probe-service.ts` is demanded as
+  `fencecheck/probe-service/ProbeService` both ways. Up to 0.24.3,
+  `--lspconfig` kept the directories, so a nested service could not satisfy
+  both paths.
 - Segment elision (both paths): the class segment is dropped when it equals the
   basename case-insensitively (`Probe` in `probe.ts` → `fencecheck/probe`);
   the basename segment is dropped for an index file, and that rule takes
