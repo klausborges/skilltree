@@ -5,10 +5,10 @@ allowBuilds:
   "@ast-grep/cli": true
 
 catalog:
-  effect: 4.0.0
-  "@effect/platform-node": 4.0.0
-  "@effect/vitest": 4.0.0
-  "@effect/tsgo": 0.24.3
+  effect: 4.1.7
+  "@effect/platform-node": 4.1.7
+  "@effect/vitest": 4.1.7
+  "@effect/tsgo": 0.74.1
   typescript: 7.0.2
   oxlint: 1.75.0
   "@ast-grep/cli": 0.45.0
